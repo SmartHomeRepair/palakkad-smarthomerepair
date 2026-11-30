@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="image" href="assets/banner-1200.webp" fetchpriority="high" />
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" /></noscript>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" /></noscript>
 <style>
   :root {
     /* Ink base */
@@ -42,6 +42,7 @@
     --brass-soft: #f5d9a8;
 
     --body: "Space Grotesk", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* Glassmorphism tokens */
     --glass-bg: rgba(18, 32, 43, 0.72);
@@ -137,6 +138,12 @@
     border-radius: 50%;
     box-shadow: 0 0 10px var(--accent);
   }
+  .brand-tag {
+    font-family: var(--mono);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--brass); border: 1px solid rgba(232,180,100,0.35);
+    padding: 3px 8px; border-radius: 999px; margin-left: 2px;
+  }
   .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .nav-links a {
     color: var(--muted);
@@ -166,7 +173,7 @@
   .hero-cover {
     position: relative;
     width: 100%;
-    height: 380px;
+    height: 300px;
     overflow: hidden;
     border-radius: var(--glass-radius) var(--glass-radius) 0 0;
   }
@@ -241,7 +248,9 @@
     border-color: transparent;
     box-shadow: 0 4px 14px rgba(47,217,138,0.35);
   }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(47,217,138,0.45); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(47,217,138,0.5); }
+  .btn-primary svg, .btn-primary .arw { transition: transform var(--transition); }
+  .btn-primary:hover .arw { transform: translateX(3px); }
   .btn:hover { transform: translateY(-2px); background: var(--glass-bg-2); }
 
   .hero-stats {
@@ -259,35 +268,76 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 26px rgba(0,0,0,0.28);
   }
   .stat .num { font-weight: 800; font-size: 18px; color: var(--brass); margin-bottom: 4px; letter-spacing: -0.01em; }
-  .stat .lbl { font-size: 12px; color: var(--muted); }
+  .stat .lbl { font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .stat .num span { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brass-soft); margin-left: 3px; }
 
   /* ---------- SECTIONS ---------- */
-  section { padding: 60px 0; }
-  .section-title { font-weight: 800; font-size: clamp(20px, 3vw, 28px); margin-bottom: 10px; letter-spacing: -0.01em; }
-  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 36px; max-width: 640px; }
+  section { padding: 72px 0; }
+  section[id], #bookings { scroll-margin-top: 92px; }
+  .wrap > section + section { border-top: 1px solid rgba(255,255,255,0.055); }
+  .section-title { font-weight: 800; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.02em; }
+  .section-sub { color: var(--muted); font-size: 15.5px; line-height: 1.65; margin-bottom: 32px; max-width: 660px; }
   .section-cta { color: var(--muted); font-size: 15px; margin: 22px 0 0; }
   .section-cta a { color: var(--accent); font-weight: 700; text-decoration: none; }
   .section-cta a:hover { text-decoration: underline; }
 
+  /* ---------- SECTION EYEBROW ---------- */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: var(--mono);
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 12px;
+  }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: 0.55; }
+
   /* ---------- FAQ ---------- */
-  .faq-list { display: grid; gap: 12px; }
+  .faq-list { display: grid; gap: 10px; max-width: 900px; }
   .faq-item {
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     border-radius: var(--glass-radius-sm);
-    padding: 18px 20px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 26px rgba(0,0,0,0.24);
+    transition: border-color var(--transition), background var(--transition);
   }
-  .faq-item h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-  .faq-item p { color: var(--muted); font-size: 14px; }
-  .divider {
-    width: 48px; height: 4px;
-    background: linear-gradient(90deg, var(--accent) 0%, var(--brass) 100%);
-    box-shadow: 0 0 18px rgba(47,217,138,0.22);
-    border-radius: 999px;
-    margin-bottom: 20px;
+  .faq-item:hover { border-color: rgba(255,255,255,0.2); }
+  .faq-item[open] {
+    border-color: rgba(47,217,138,0.35);
+    background: var(--glass-bg-2);
   }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 17px 20px;
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: rgba(47,217,138,0.15);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary h3 { font-size: 15.5px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .faq-item summary::after {
+    content: "+";
+    flex: 0 0 26px; width: 26px; height: 26px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: var(--muted);
+    font-size: 15px; font-weight: 600; line-height: 1;
+    transition: transform 220ms ease, color var(--transition), border-color var(--transition), background var(--transition);
+  }
+  .faq-item summary:hover::after { color: var(--text); border-color: rgba(255,255,255,0.32); }
+  .faq-item[open] summary::after {
+    content: "−";
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-color: transparent;
+    transform: rotate(180deg);
+  }
+  .faq-item p {
+    color: var(--muted); font-size: 14.5px; line-height: 1.65;
+    padding: 0 20px 18px; max-width: 780px;
+  }
+  .faq-item p a { color: var(--accent); font-weight: 600; }
 
   /* ---------- SVG ICONS ---------- */
   .icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -295,14 +345,9 @@
 
   /* ---------- SERVICES ---------- */
   .services-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-  }
-  .services-grid > .service-card {
-    flex: 1 1 280px;
-    max-width: 360px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
   }
   .service-card {
     background: var(--glass-bg);
@@ -310,7 +355,7 @@
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     border-radius: var(--glass-radius-sm);
-    padding: 24px;
+    padding: 22px;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 32px rgba(0,0,0,0.32);
     transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
   }
@@ -325,8 +370,62 @@
     border-radius: 12px;
     color: var(--accent);
   }
-  .service-card h3 { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .service-card h3 { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; margin-bottom: 8px; text-wrap: balance; }
   .service-card p { color: var(--muted); font-size: 14px; }
+  .service-card--cta {
+    background: linear-gradient(160deg, rgba(47,217,138,0.12), rgba(18,32,43,0.7));
+    border-color: rgba(47,217,138,0.3);
+  }
+  .service-card--cta .service-icon { background: rgba(47,217,138,0.18); }
+  .mini-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+    font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none;
+  }
+  .mini-link:hover { text-decoration: underline; }
+
+  /* ---------- AREA CHIPS ---------- */
+  .area-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: -6px 0 26px; }
+  .area-chips li {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; color: var(--text);
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .area-chips li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px rgba(47,217,138,0.6);
+  }
+  .area-chips li.is-nearby {
+    color: var(--muted); font-weight: 500; background: transparent;
+    border-style: dashed; border-color: rgba(255,255,255,0.16);
+  }
+  .area-chips li.is-nearby::before { display: none; }
+
+  /* ---------- GUARANTEE BAND ---------- */
+  .guarantee-band {
+    display: grid; grid-template-columns: 190px 1fr; gap: 32px; align-items: center;
+    padding: 34px;
+    border-radius: var(--glass-radius);
+    background:
+      radial-gradient(600px 300px at 0% 0%, rgba(232,180,100,0.12), transparent 70%),
+      linear-gradient(160deg, rgba(18,32,43,0.85), rgba(10,18,25,0.9));
+    border: 1px solid rgba(232,180,100,0.26);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 50px rgba(0,0,0,0.42);
+  }
+  .g-badge {
+    display: grid; justify-items: center; gap: 4px; text-align: center;
+    padding: 22px 16px; border-radius: 16px;
+    background: rgba(6,13,19,0.55); border: 1px solid rgba(232,180,100,0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .g-badge .icon { color: var(--brass); margin-bottom: 6px; }
+  .g-num { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--brass); }
+  .g-unit { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-soft); }
+  .g-copy .section-sub { margin-bottom: 0; }
+  .g-copy .section-cta { margin-top: 16px; }
 
   /* ---------- QUOTE / CONTACT ---------- */
   .lead-wrap {
@@ -382,7 +481,7 @@
   }
   .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(47,217,138,0.45); }
 
-  .lead-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .lead-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .info-card {
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
@@ -393,7 +492,7 @@
     flex: 1;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 26px rgba(0,0,0,0.28);
   }
-  .info-card .label { font-weight: 700; font-size: 11px; color: var(--brass); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-card .label { font-family: var(--mono); font-weight: 600; font-size: 10.5px; color: var(--brass); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.12em; }
   .info-card .value { font-size: 16px; font-weight: 600; }
   .info-card .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
 .info-card .dir-link { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--brass-soft); text-decoration: none; }
@@ -433,54 +532,63 @@
   }
 
   /* ---------- PROCESS / CHECKLIST ---------- */
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 18px; }
-  .step {
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--glass-radius-sm);
-    padding: 20px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 26px rgba(0,0,0,0.28);
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 30px; }
+  .step { position: relative; padding-right: 26px; }
+  .step::after {
+    content: ""; position: absolute; top: 15px; left: 44px; right: 12px; height: 1px;
+    background: linear-gradient(90deg, rgba(47,217,138,0.5), rgba(255,255,255,0.06));
   }
+  .step:last-child { padding-right: 0; }
+  .step:last-child::after { display: none; }
   .step .n {
-    width: 28px; height: 28px; border-radius: 50%;
+    width: 30px; height: 30px; border-radius: 50%;
     background: var(--accent); color: var(--accent-ink);
     font-weight: 800; font-size: 13px;
-    display: grid; place-items: center; margin-bottom: 10px;
+    display: grid; place-items: center; margin-bottom: 14px;
+    box-shadow: 0 0 0 6px rgba(47,217,138,0.1);
+    position: relative; z-index: 1;
   }
   .step h3 { font-size: 15px; margin-bottom: 6px; }
-  .step p { color: var(--muted); font-size: 14px; }
+  .step p { color: var(--muted); font-size: 14px; max-width: 250px; }
   .checklist {
-    list-style: none; padding: 0; margin: 14px 0 0;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 28px;
+    list-style: none; padding: 0; margin: 20px 0 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 32px;
   }
-  .checklist li { position: relative; padding-left: 24px; color: var(--muted); font-size: 14px; }
-  .checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .checklist li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 14.5px; }
+  .checklist li::before {
+    content: "✓"; flex: 0 0 20px; width: 20px; height: 20px; margin-top: 2px;
+    border-radius: 50%; background: rgba(47,217,138,0.14); color: var(--accent);
+    font-size: 12px; font-weight: 700; display: grid; place-items: center;
+  }
 
   /* ---------- TRUST ---------- */
   .trust-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-  }
-  .trust-item {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
-    border-radius: var(--glass-radius-sm);
-    padding: 20px;
-    text-align: center;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 26px rgba(0,0,0,0.28);
-    transition: transform var(--transition);
+    border-radius: var(--glass-radius);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 20px 45px rgba(0,0,0,0.35);
+    overflow: hidden;
   }
-  .trust-item:hover { transform: translateY(-4px); }
-  .trust-item .t-icon { color: var(--accent); margin-bottom: 8px; display: inline-block; }
-  .trust-item .t-lbl { font-size: 13px; color: var(--muted); }
+  .trust-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 22px 20px;
+    border-left: 1px solid rgba(255,255,255,0.07);
+    text-align: left;
+  }
+  .trust-item:first-child { border-left: 0; }
+  .trust-item .t-icon { color: var(--accent); display: grid; place-items: center; flex: 0 0 auto; }
+  .trust-item .t-lbl { font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
 
   /* ---------- FOOTER ---------- */
-  footer { padding: 40px 0 30px; margin-top: 40px; border-top: 1px solid var(--glass-border); }
+  footer {
+    padding: 44px 0 34px; margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(180deg, rgba(47,217,138,0.05), transparent 60%);
+  }
   .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
   .footer-brand { font-weight: 700; font-size: 13px; color: var(--text); letter-spacing: 0.5px; }
   .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
@@ -563,21 +671,96 @@
   #supportModal[hidden] { display: none !important; }
 
   /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 1024px) { .hero-body { grid-template-columns: 1fr; } }
+  @media (max-width: 1100px) {
+    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trust-item:nth-child(3) { border-left: 0; }
+    .trust-item:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.07); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 0; }
+    .step::after { display: none; }
+  }
+  @media (min-width: 900px) {
+    .faq-list { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  @media (max-width: 1024px) {
+    .hero-body { grid-template-columns: 1fr; }
+    .guarantee-band { grid-template-columns: 1fr; gap: 24px; }
+    .g-badge { grid-auto-flow: column; justify-content: start; align-items: center; column-gap: 12px; text-align: left; padding: 16px 20px; }
+    .g-badge .icon { margin: 0; }
+  }
   @media (max-width: 768px) {
+    section { padding: 52px 0; }
+    .hero-body { padding: 26px 20px 28px; gap: 26px; }
+    .hero h1 { margin-bottom: 12px; }
+    .hero p { font-size: 15px; margin-bottom: 18px; }
+    .hero .visit-note { margin-top: 0; margin-bottom: 20px; }
+    .stat { padding: 14px; }
     .lead-wrap { grid-template-columns: 1fr; }
-    .hero-cover { height: 260px; }
+    .lead-info { grid-template-columns: 1fr; }
+    .hero-cover { height: 210px; }
     .nav-links a:not(.nav-cta) { display: none; }
-    .services-grid { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 24px; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .trust-item { border-left: 0; border-top: 1px solid rgba(255,255,255,0.07); }
+    .trust-item:first-child { border-top: 0; }
+    .guarantee-band { padding: 24px; }
+    body { padding-bottom: 74px; }
+    .wa-float { bottom: 86px; right: 14px; width: 54px; height: 54px; }
+    body .mobile-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1.2fr;
+      gap: 8px;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 70;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(6, 13, 19, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .mobile-bar a {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 12px 8px;
+      border-radius: 12px;
+      font-size: 13px; font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+    }
+    .mobile-bar a svg { width: 16px; height: 16px; }
+    .mobile-bar .mb-quote {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(47,217,138,0.32);
+    }
+    .mobile-bar a:active { transform: scale(0.98); }
+  }
+  @media (max-width: 560px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .brand-tag { display: none; }
   }
   @media (max-width: 375px) {
-    .services-grid { grid-template-columns: 1fr; }
     .cta-row { flex-direction: column; }
     .btn { width: 100%; justify-content: center; }
   }
 
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal .fade {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 620ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .reveal .fade.in { opacity: 1; transform: none; }
+
+  /* ---------- MOBILE ACTION BAR ---------- */
+  .mobile-bar { display: none; }
+
   /* ---------- REDUCED MOTION ---------- */
   @media (prefers-reduced-motion: reduce) {
+    .reveal .fade { opacity: 1 !important; transform: none !important; transition: none !important; }
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
@@ -599,8 +782,8 @@
   #supportTitle { cursor: pointer; }
   #bookings { scroll-margin-top: 90px; }
   .support-card { padding: 22px; border-radius: var(--glass-radius-sm); }
-  .support-card .s-label { font-size: 16px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--accent); }
-  .support-card .s-value { font-size: 20px; font-weight: 800; margin: 6px 0 10px; }
+  .support-card .s-label { font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+  .support-card .s-value { font-size: 24px; font-weight: 800; letter-spacing: -0.015em; margin: 8px 0 10px; }
   .support-card p { font-size: 13px; color: var(--muted); }
   .s-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .s-links a {
@@ -744,7 +927,7 @@
 <body>
   <nav class="glass">
     <div class="nav-inner">
-      <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span> SMART HOME REPAIR</a>
+      <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span> SMART HOME REPAIR<span class="brand-tag">Palakkad</span></a>
       <div class="nav-links">
         <a href="#services">Services</a>
         <a href="#areas">Areas</a>
@@ -770,7 +953,6 @@
         </div>
         <div class="hero-body">
           <div>
-            <div class="divider" aria-hidden="true"></div>
             <h1>AC Repair in Palakkad — <span>Same-Day Appliance Repair</span></h1>
             <p>Smart Home Repair brings AC repair, gas refill and installation to your door in Palakkad, plus refrigerator, washing machine, microwave, geyser and ductable service. We quote before we start, and back the work with a 90-day warranty.</p>
             <p class="visit-note">Doorstep service across Palakkad · Visit charge ₹349 — waived if you proceed with the repair.</p>
@@ -780,10 +962,10 @@
             </div>
           </div>
           <div class="hero-stats">
-            <div class="stat"><div class="num">24/7</div><div class="lbl">WhatsApp Support</div></div>
-            <div class="stat"><div class="num">90</div><div class="lbl">Day Warranty</div></div>
-            <div class="stat"><div class="num">PGT</div><div class="lbl">Palakkad Coverage</div></div>
-            <div class="stat"><div class="num">FAST</div><div class="lbl">Same-day Service</div></div>
+            <div class="stat"><div class="num">24/7</div><div class="lbl">WhatsApp support</div></div>
+            <div class="stat"><div class="num">90<span>days</span></div><div class="lbl">Repair warranty</div></div>
+            <div class="stat"><div class="num">₹349</div><div class="lbl">Visit, waived on repair</div></div>
+            <div class="stat"><div class="num">6</div><div class="lbl">Palakkad localities</div></div>
           </div>
         </div>
       </div>
@@ -791,7 +973,7 @@
 
     <!-- SERVICES -->
     <section id="services">
-      <div class="divider" aria-hidden="true"></div>
+      <p class="eyebrow">Services</p>
       <h2 class="section-title">AC &amp; Appliance Repair Services in Palakkad</h2>
       <p class="section-sub">Doorstep repair for homes and businesses in Palakkad town — quoted before work starts, with a 90-day service warranty on the repair.</p>
       <div class="services-grid">
@@ -830,21 +1012,36 @@
           <h3>Ductable Repair &amp; Maintenance</h3>
           <p>Ductable AC repair, duct cleaning, airflow balancing and scheduled maintenance for larger homes and commercial premises.</p>
         </div>
+        <div class="service-card service-card--cta">
+          <div class="service-icon"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <h3>Not sure what's wrong?</h3>
+          <p>Send the appliance and the symptom on WhatsApp. We will tell you what it usually is, and what the ₹349 visit covers.</p>
+          <a class="mini-link" href="https://wa.me/916238054003" target="_blank" rel="noopener">Ask on WhatsApp →</a>
+        </div>
       </div>
       <p class="section-cta">Need a repair in Palakkad? <a href="#support">Book on WhatsApp 6238054003</a> or send the details below.</p>
     </section>
 
     <!-- AREAS -->
     <section id="areas">
-      <div class="divider" aria-hidden="true"></div>
+      <p class="eyebrow">Coverage</p>
       <h2 class="section-title">Areas We Serve in Palakkad</h2>
-      <p class="section-sub">Doorstep service across Palakkad town — Kalpathy, Vadakkanthara, Chandranagar, Kunnathurmedu, Olavakkode and Puthur — plus nearby parts of Palakkad district by prior arrangement. We confirm your area and the slot before a technician leaves.</p>
+      <p class="section-sub">Doorstep service across Palakkad town. We confirm your area and the slot before a technician leaves.</p>
+      <ul class="area-chips">
+        <li>Kalpathy</li>
+        <li>Vadakkanthara</li>
+        <li>Chandranagar</li>
+        <li>Kunnathurmedu</li>
+        <li>Olavakkode</li>
+        <li>Puthur</li>
+        <li class="is-nearby">Nearby Palakkad district — by arrangement</li>
+      </ul>
       <p class="section-cta">Not sure if we reach you? <a href="https://wa.me/916238054003" target="_blank" rel="noopener">Message us on WhatsApp</a> and we will give you a straight answer.</p>
     </section>
 
     <!-- WHAT WE FIX -->
     <section id="problems">
-      <div class="divider" aria-hidden="true"></div>
+      <p class="eyebrow">Common faults</p>
       <h2 class="section-title">What We Fix in Palakkad Homes</h2>
       <p class="section-sub">Palakkad is the hottest district in Kerala — the Palakkad Gap funnels dry heat up from Tamil Nadu, so units here run longer, collect more dust and take more voltage abuse than the same machines on the coast. These are the faults we are called out for most.</p>
       <ul class="checklist">
@@ -863,7 +1060,7 @@
 
     <!-- TRUST -->
     <section>
-      <div class="divider" aria-hidden="true"></div>
+      <p class="eyebrow">Why us</p>
       <h2 class="section-title">Why Choose Smart Home Repair in Palakkad</h2>
       <p class="section-sub">A doorstep team, an upfront quote before any work starts, genuine spare parts and a 90-day warranty on the repair.</p>
       <div class="trust-grid">
@@ -876,48 +1073,48 @@
 
     <!-- FAQ -->
     <section id="faq">
-      <div class="divider" aria-hidden="true"></div>
+      <p class="eyebrow">FAQ</p>
       <h2 class="section-title">Appliance Repair FAQs — Palakkad</h2>
       <p class="section-sub">What people ask before booking a repair in Palakkad.</p>
       <div class="faq-list">
-        <div class="faq-item">
-          <h3>How much does a service visit cost in Palakkad?</h3>
+        <details class="faq-item" open>
+          <summary><h3>How much does a service visit cost in Palakkad?</h3></summary>
           <p>The visit charge is ₹349. It is waived when you go ahead with the repair, so a diagnosis that turns into a job costs you nothing extra.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Which areas of Palakkad do you cover?</h3>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Which areas of Palakkad do you cover?</h3></summary>
           <p>We cover Palakkad town — Kalpathy, Vadakkanthara, Chandranagar, Kunnathurmedu, Olavakkode and Puthur — and nearby parts of Palakkad district by arrangement. Call or WhatsApp <a href="https://wa.me/916238054003" target="_blank" rel="noopener">6238054003</a> and we will confirm before booking.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Do you offer same-day AC repair in Palakkad?</h3>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Do you offer same-day AC repair in Palakkad?</h3></summary>
           <p>We aim for same-day response for bookings confirmed before the evening. Availability depends on the area and the appliance, so call or WhatsApp to check the next free slot.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Do you do AC gas refill and leak testing in Palakkad?</h3>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Do you do AC gas refill and leak testing in Palakkad?</h3></summary>
           <p>Yes. We pressure-test for the leak first, repair it, then refill, because a refill on a leaking unit is a repeat bill.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Why do air conditioners in Palakkad fail more often?</h3>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Why do air conditioners in Palakkad fail more often?</h3></summary>
           <p>Palakkad runs hotter and drier than most of Kerala, and the Palakkad Gap funnels that heat in. Units run longer, condenser coils clog with dust faster and voltage swings stress the PCB and compressor. A pre-summer service and a stabilizer cut most of those failures.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Do you repair all appliance brands?</h3>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Do you repair all appliance brands?</h3></summary>
           <p>We repair all major makes and models. Share the brand and model when you book so the technician carries the right parts.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Is there a warranty on the repair?</h3>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Is there a warranty on the repair?</h3></summary>
           <p>Repairs carry a 90-day service warranty. If the same fault returns within that period, we fix it again at no service charge. Spare parts carry the manufacturer's warranty.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Where do I send feedback or a complaint?</h3>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Where do I send feedback or a complaint?</h3></summary>
           <p>Call or WhatsApp our support line at <a href="tel:+918077736696">8077736696</a>, or choose Register a Complaint in the booking form on this page.</p>
-        </div>
+        </details>
       </div>
     </section>
 
     <!-- SUPPORT: FEEDBACK / COMPLAINTS -->
     <section id="support">
-      <div class="divider" aria-hidden="true"></div>
+      <p class="eyebrow">Support</p>
       <h2 class="section-title" id="supportTitle" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="supportModal">Click for Feedback, Complaint, and support</h2>
       <p class="section-sub">Something not right, or want to share feedback? Call or WhatsApp our support line — 8077736696. Complaints are flagged and answered first.</p>
       <div class="s-links">
@@ -967,7 +1164,7 @@
 
     <!-- PROCESS -->
     <section id="process">
-      <div class="divider" aria-hidden="true"></div>
+      <p class="eyebrow">Process</p>
       <h2 class="section-title">How a Palakkad Booking Works</h2>
       <p class="section-sub">Four steps, no surprises. You approve the price before the technician opens a tool.</p>
       <div class="steps">
@@ -980,15 +1177,24 @@
 
     <!-- GUARANTEE -->
     <section id="guarantee">
-      <div class="divider" aria-hidden="true"></div>
-      <h2 class="section-title">The 90-Day Repair Guarantee</h2>
-      <p class="section-sub">If the same fault comes back within 90 days, we return and fix it at no service charge. Spare parts are genuine and carry the manufacturer's warranty. There is no call-out fee on top of the ₹349 visit charge, and the charge is waived as soon as you approve the repair.</p>
-      <p class="section-cta">Air conditioner, fridge, washing machine, microwave, geyser or a full VRV system — <a href="#lead">get a quote for Palakkad</a>.</p>
+      <div class="guarantee-band">
+        <div class="g-badge">
+          <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span class="g-num">90</span>
+          <span class="g-unit">days</span>
+        </div>
+        <div class="g-copy">
+          <p class="eyebrow">Guarantee</p>
+          <h2 class="section-title">The 90-Day Repair Guarantee</h2>
+          <p class="section-sub">If the same fault comes back within 90 days, we return and fix it at no service charge. Spare parts are genuine and carry the manufacturer's warranty. There is no call-out fee on top of the ₹349 visit charge, and the charge is waived as soon as you approve the repair.</p>
+          <p class="section-cta">Air conditioner, fridge, washing machine, microwave, geyser or a full VRV system — <a href="#lead">get a quote for Palakkad</a>.</p>
+        </div>
+      </div>
     </section>
 
     <!-- LEAD FORM -->
     <section id="lead">
-      <div class="divider" aria-hidden="true"></div>
+      <p class="eyebrow">Quote</p>
       <h2 class="section-title">Get a Free Quote in Palakkad</h2>
       <p class="section-sub">Call or WhatsApp us for a free quote — we reply fast and confirm your area before booking.</p>
       <div class="lead-wrap">
@@ -1123,6 +1329,18 @@
     </div>
   </div>
 
+  <div class="mobile-bar" aria-label="Quick actions">
+    <a class="mb-call" href="tel:+916238054003">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call
+    </a>
+    <a class="mb-wa" href="https://wa.me/916238054003" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
+    <a class="mb-quote" href="#lead">Free Quote</a>
+  </div>
+
   <a class="wa-float" href="https://wa.me/916238054003" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <span class="pulse" aria-hidden="true"></span>
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -1173,6 +1391,51 @@
       document.getElementById('supportModalCloseBtn').addEventListener('click', closeSupport);
       modal.addEventListener('click', (e) => { if (e.target === modal) closeSupport(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeSupport(); });
+    })();
+
+    /* Scroll reveal: content blocks fade up once, headings stay visible.
+       Only active when JS runs, so a script failure never hides content.
+       A rAF-throttled check (not just IntersectionObserver) so fast jumps,
+       anchor landings and End-key scrolls never leave a block invisible. */
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+      var sel = '.hero-card, .service-card, .area-chips, .checklist, .trust-item, .faq-item, .step, .guarantee-band, .lead-wrap, .info-card';
+      var els = [].slice.call(document.querySelectorAll(sel));
+      if (!els.length) return;
+      document.documentElement.classList.add('reveal');
+      var seen = new Map(), pending = [];
+      els.forEach(function (el) {
+        var p = el.parentElement;
+        var i = seen.get(p) || 0;
+        seen.set(p, i + 1);
+        el.classList.add('fade');
+        el.style.transitionDelay = (i % 4) * 70 + 'ms';
+        pending.push(el);
+      });
+      var queued = false;
+      function sweep() {
+        queued = false;
+        var limit = window.innerHeight * 0.94;
+        for (var i = pending.length - 1; i >= 0; i--) {
+          var el = pending[i];
+          if (el.getBoundingClientRect().top < limit) {
+            el.classList.add('in');
+            pending.splice(i, 1);
+          }
+        }
+        if (!pending.length) {
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onScroll);
+        }
+      }
+      function onScroll() {
+        if (!queued) { queued = true; window.requestAnimationFrame(sweep); }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      window.addEventListener('load', onScroll);
+      sweep();
     })();
 
     /* Selecting "Register a Complaint" highlights the message box and flags
