@@ -1,5 +1,5 @@
-// Pages: network-first so updates show immediately. Static assets: cache-first.
-const CACHE = 'shr-palakkad-v1';
+﻿// Pages: network-first so updates show immediately. Static assets: cache-first.
+const CACHE = 'shr-palakkad-v2';
 const ASSETS = [
   '/',
   '/index.html',
