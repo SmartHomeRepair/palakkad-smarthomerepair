@@ -9,7 +9,7 @@ and local detail.
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole page: inline CSS, inline JS, JSON-LD |
-| `assets/banner-*` | Hero banner, AVIF/WebP/PNG at 480/800/1200/1920 |
+| `assets/logo-*` | Brand logo, AVIF/WebP/PNG at 480/680 (`banner-1200.png` kept for og:image) |
 | `sw.js` | Service worker (`shr-palakkad-v1`), network-first HTML |
 | `robots.txt` | `Allow: /` + sitemap reference |
 | `sitemap.xml` | Single canonical URL |

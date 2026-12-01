@@ -1,17 +1,13 @@
 // Pages: network-first so updates show immediately. Static assets: cache-first.
-const CACHE = 'shr-palakkad-v4';
+const CACHE = 'shr-palakkad-v5';
 const ASSETS = [
   '/',
   '/index.html',
-  '/assets/banner-480.webp',
-  '/assets/banner-800.webp',
-  '/assets/banner-1200.webp',
-  '/assets/banner-1920.webp',
-  '/assets/banner-480.avif',
-  '/assets/banner-800.avif',
-  '/assets/banner-1200.avif',
-  '/assets/banner-1920.avif',
-  '/assets/banner-1200.png'
+  '/assets/logo-480.avif',
+  '/assets/logo-680.avif',
+  '/assets/logo-480.webp',
+  '/assets/logo-680.webp',
+  '/assets/logo-680.png'
 ];
 
 self.addEventListener('install', (e) => {

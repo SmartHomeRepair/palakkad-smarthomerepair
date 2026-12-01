@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://palakkad.smarthomerepair.in/assets/banner-1200.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="image" href="assets/banner-1200.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/logo-680.avif" imagesrcset="assets/logo-480.avif 480w, assets/logo-680.avif 680w" imagesizes="(max-width: 900px) 55vw, 360px" fetchpriority="high" />
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" /></noscript>
 <style>
@@ -268,15 +268,16 @@ nav {
   grid-area: cover;
   position: relative;
   min-height: 300px;
+  display: grid;
+  place-items: center;
+  padding: 28px;
   border-left: 1px solid var(--border);
-  background: var(--bg-2);
+  background: #ffffff;
 }
 .hero-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: min(100%, 360px);
+  height: auto;
   display: block;
-  filter: saturate(0.92) contrast(1.02);
 }
 .hero-cover .badge {
   position: absolute;
@@ -958,9 +959,11 @@ footer {
   .hero-cover {
     min-height: 0;
     height: 230px;
+    padding: 16px;
     border-left: 0;
     border-bottom: 1px solid var(--border);
   }
+  .hero-cover img { width: auto; height: 100%; }
 
   .guarantee-band { grid-template-columns: 1fr; gap: 22px; }
   .g-badge {
@@ -1200,9 +1203,9 @@ footer {
       <div class="hero-card glass">
         <div class="hero-cover">
           <picture>
-            <source type="image/avif" srcset="assets/banner-480.avif 480w, assets/banner-800.avif 800w, assets/banner-1200.avif 1200w, assets/banner-1920.avif 1920w" sizes="(max-width: 768px) 100vw, 1200px" />
-            <source type="image/webp" srcset="assets/banner-480.webp 480w, assets/banner-800.webp 800w, assets/banner-1200.webp 1200w, assets/banner-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 1200px" />
-            <img src="assets/banner-1200.png" alt="Smart Home Repair — AC and home appliance repair service in Palakkad" width="1200" height="401" fetchpriority="high" decoding="async" />
+            <source type="image/avif" srcset="assets/logo-480.avif 480w, assets/logo-680.avif 680w" sizes="(max-width: 900px) 55vw, 360px" />
+            <source type="image/webp" srcset="assets/logo-480.webp 480w, assets/logo-680.webp 680w" sizes="(max-width: 900px) 55vw, 360px" />
+            <img src="assets/logo-680.png" alt="Smart Home Repair — advanced technology, exceptional service, peace of mind" width="680" height="666" fetchpriority="high" decoding="async" />
           </picture>
           <span class="badge">★ SAME-DAY SERVICE</span>
         </div>
